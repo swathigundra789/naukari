@@ -1,0 +1,105 @@
+
+:root{
+  --bg:#f7f8fb;
+  --card:#fff;
+  --accent:#2b6ef6;
+  --muted:#6b7280;
+  --danger:#c23a3a;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin:0;
+  background:var(--bg);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:24px;
+}
+
+.container{
+  max-width:980px;
+  margin:0 auto;
+}
+
+header h1{
+  margin:0;
+  font-size:28px;
+}
+.subtitle{ color:var(--muted); margin-top:6px; margin-bottom:18px; }
+
+.searchbar{
+  display:flex;
+  gap:8px;
+  margin:16px 0;
+}
+.searchbar input{
+  flex:1;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #e5e7eb;
+  font-size:14px;
+}
+.searchbar button{
+  background:var(--accent);
+  color:white;
+  border:none;
+  padding:10px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.meta{ margin:8px 0 16px 0; color:var(--muted);}
+
+.book-list{
+  display:grid;
+  grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+  gap:16px;
+}
+
+.book-card{
+  background:var(--card);
+  border-radius:12px;
+  box-shadow: 0 2px 6px rgba(15,23,42,0.06);
+  overflow:hidden;
+  display:flex;
+  gap:12px;
+  padding:12px;
+  align-items:flex-start;
+}
+
+.book-card .cover img{
+  width:92px;
+  height:132px;
+  object-fit:cover;
+  border-radius:6px;
+  display:block;
+}
+
+.book-info{ flex:1; }
+.title{ margin:0 0 8px 0; font-size:16px; }
+.author{ margin:0 0 6px 0; color:var(--muted); font-size:13px;}
+.year{ margin:0 0 8px 0; color:var(--muted); font-size:13px;}
+.details{ font-size:13px; color:var(--accent); text-decoration:none; }
+
+.load-more{
+  margin:18px 0;
+  text-align:center;
+}
+.load-more button{
+  padding:10px 14px;
+  border-radius:8px;
+  border:1px solid #d1d5db;
+  background:white;
+  cursor:pointer;
+}
+
+.error{ color:var(--danger); margin:10px 0;}
+.empty{ color:var(--muted); margin:10px 0;}
+
+footer{ margin-top:28px; color:var(--muted); font-size:13px; }
+@media (max-width:520px){
+  .book-card{ padding:10px; gap:8px; }
+  .book-card .cover img{ width:74px; height:110px; }
+}
